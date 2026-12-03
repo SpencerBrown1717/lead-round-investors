@@ -28,3 +28,7 @@ A person quoted on a deal page for a fund does not prove they personally led the
 Email tier is `verified` only when read on the fund's own page about that person; everything else is `none`. LinkedIn/X only from the fund's own team page links; blank means unconfirmed.
 
 Day 2 (2026-12-03): 250 rows, 246 ACCEPTED, 4 AMBIGUOUS. Email verified 18, LinkedIn 1, X 0, second sourced deal 79. Below the 800 target: the pool of announcements reachable with these tools is thinning, and no row was padded.
+
+## Day 2 widening (2026-12-03, per Spencer's go)
+Added `lead_round_investors_2026-12-03_teampage_partNN.csv` (898 rows). These are investors listed with an investor title on the team page of a fund that led a round in the pool above. Status `TEAM_PAGE_INVESTOR`: the fund has a sourced lead deal (deal1/deal2 columns are the fund's deals), but the person is NOT named on that deal, so it does not show they personally led it. Source for the person is firm_team_page. Operating partners, advisors, EIRs, analysts, platform and finance roles were excluded by title filter. Email `verified` only when read on that fund page and its domain matches. Names and titles were parsed from page text and not hand-reviewed per row.
+Rows are labelled by status so the strict lead-deal rows (`ACCEPTED`) and the wider tier can be separated.
