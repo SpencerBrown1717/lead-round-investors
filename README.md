@@ -2,7 +2,7 @@
 
 Investors who lead rounds. Day 1 = 2026-12-02. Private repo.
 
-Files: `lead_round_investors_2026-12-02_partNN.csv` (100 rows each, 863 rows total, 9 parts).
+Files: `lead_round_investors_2026-12-02_partNN.csv` (100 rows each, 837 rows total, 9 parts).
 
 ## How a row got in
 Each row is a person quoted by name, with a fund title, on a funding-announcement page that says the round was led by (or co-led by) that person's fund. The page URL, headline, date and the "led by" text are on the row (deal1_*, and deal2_* when a second sourced lead deal was found). No row is accepted without a sourced lead-deal claim.
@@ -14,5 +14,15 @@ email_tier is `verified` only when the address was read on the fund's own site o
 ## LinkedIn / X
 Only taken from a link on the fund's own team page for that person (linkedin_org_page_link / x_org_page_link). LinkedIn and X profile pages cannot be fetched from here, so own-profile confirmation was not possible; most rows are blank. Blank means unconfirmed.
 
-## Counts (day 1)
-See COUNTS section in the first report; regenerate per day.
+## Attribution caveat
+A person quoted on a deal page for a fund does not prove they personally led the round. The page says the fund led or co-led, and the person is quoted as that fund's investor. Name/fund pairs were pattern-extracted and not hand-reviewed per row. Every row carries this note in `attribution_note`.
+
+## QA repair (2026-12-02 evening)
+- Fixed 8 names glued to sentence fragments (e.g. Rebecca Liu-Doyle, Alexander Schmitt) and fund names with trailing fragments.
+- Merged fund spelling aliases (e.g. IndiaQuotient / India Quotient, TwinPath / Twin Path).
+- Same name at different funds: status AMBIGUOUS, excluded from the accepted count.
+- Removed all rows sourced only from abjdigital.com: the pages looked unreliable (same few names at many unrelated Atlanta funds). That source is no longer used.
+
+## Counts
+837 rows: 819 ACCEPTED, 18 AMBIGUOUS. Email verified (fund's own site): 43. LinkedIn (fund team page link): 5. X: 2. Rows with a second sourced deal: 305.
+Email tier is `verified` only when read on the fund's own page about that person; everything else is `none`. LinkedIn/X only from the fund's own team page links; blank means unconfirmed.
