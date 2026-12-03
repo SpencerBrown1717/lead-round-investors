@@ -1,6 +1,6 @@
 # lead-round-investors
 
-Investors who lead rounds. Day 1 = 2026-12-02. Private repo.
+Investors who lead rounds. Day 1 = 2026-12-02 (837 rows, parts 01-09). Day 2 = 2026-12-03 (250 rows, parts 01-03, files `lead_round_investors_2026-12-03_partNN.csv`; no name repeats day 1). Private repo.
 
 Files: `lead_round_investors_2026-12-02_partNN.csv` (100 rows each, 837 rows total, 9 parts).
 
@@ -26,3 +26,5 @@ A person quoted on a deal page for a fund does not prove they personally led the
 ## Counts
 837 rows: 819 ACCEPTED, 18 AMBIGUOUS. Email verified (fund's own site): 43. LinkedIn (fund team page link): 5. X: 2. Rows with a second sourced deal: 305.
 Email tier is `verified` only when read on the fund's own page about that person; everything else is `none`. LinkedIn/X only from the fund's own team page links; blank means unconfirmed.
+
+Day 2 (2026-12-03): 250 rows, 246 ACCEPTED, 4 AMBIGUOUS. Email verified 18, LinkedIn 1, X 0, second sourced deal 79. Below the 800 target: the pool of announcements reachable with these tools is thinning, and no row was padded.
