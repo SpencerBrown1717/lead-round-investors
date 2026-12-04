@@ -201,6 +201,23 @@ def src_bay(r):
         out.append((r["email_source_url"], "fund page"))
     for col in ("deals_source_url",):
         if r.get(col): out.append((r[col], "fund portfolio page"))
+    if r.get("fund_website"):
+        out.append((r["fund_website"], "fund site"))
+    return out
+
+
+TEAM_PATHS = ("team", "people", "our-team", "about", "about-us", "who-we-are", "team/", "people/")
+
+
+def team_pages(srcs):
+    """Same-domain team pages to try when a source is only a firm's home page."""
+    out, seen = [], set()
+    for u, _ in srcs:
+        pu = urlparse(u)
+        if pu.path.strip("/") or not pu.netloc or pu.netloc in seen:
+            continue
+        seen.add(pu.netloc)
+        out += [(f"{pu.scheme}://{pu.netloc}/{t}", "firm team page") for t in TEAM_PATHS]
     return out
 
 
@@ -246,6 +263,17 @@ def check_row(row, F, mx_cache):
                 status = "verified"
                 detail.append(f"name on {kind} ({how})")
             break
+    if status is None:
+        for u, kind in team_pages(srcs):
+            code, raw = F.get(u)
+            if raw is None:
+                continue
+            how = name_on_page(name, page_text(raw))
+            if how:
+                reached.append(u); raws.append(raw)
+                used, status = u, "verified"
+                detail.append(f"name on {kind} ({how})")
+                break
     if status is None:
         status = "unverifiable"
         used = reached[0] if reached else srcs[0][0]

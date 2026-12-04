@@ -13,7 +13,7 @@ Only rows not already in `verify/lead_verification.csv` are fetched, so a daily 
 ## Columns added to each list CSV
 | column | meaning |
 |---|---|
-| verify_status | `verified`: name found today on the row's own source page (the firm team page or the deal announcement), the email (if any) is printed on that page, and the LinkedIn (if any) is linked from it. `unverifiable`: source page unreachable, name not on it today, or the row's email is not printed on it |
+| verify_status | `verified`: name found today on the row's own source page (the firm team page or the deal announcement), the email (if any) is printed on that page, and the LinkedIn (if any) is linked from it. `unverifiable`: source page unreachable, name not on it today, the row's email is not printed on it, or the row's LinkedIn is not linked from it |
 | verify_detail | what was checked and what was found, including whether the email is printed on its source page and whether its domain has MX records |
 | verify_source_url | the page the check used |
 | verified_at | date of the check |
