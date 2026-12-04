@@ -226,6 +226,41 @@ def src_founders(r):
             (r.get("founder_email_source_url"), "email page")]
 
 
+def src_usa_fc(r):
+    out = []
+    tier = (r.get("email_tier") or "").lower()
+    if r.get("email_source_url") and "verified" in tier and "unverified" not in tier:
+        out.append((r["email_source_url"], "own site"))
+    if r.get("angel_source_profile"):
+        out.append((r["angel_source_profile"], "directory"))
+    return out
+
+
+def src_bay_fc(r):
+    out = []
+    tier = (r.get("email_tier") or "").lower()
+    src = r.get("source_url") or ""
+    if "sandhillangels.com" in src:
+        out.append((src, "network page"))
+    if r.get("email_source_url") and "verified" in tier and "unverified" not in tier:
+        out.append((r["email_source_url"], "own or firm page"))
+    for w in re.split(r"[;\s,]+", r.get("websites_on_profile") or ""):
+        if w.startswith("http"):
+            out.append((w, "own site listed on profile"))
+    if "superscout.co" in src:
+        out.append((src, "directory"))
+    return out
+
+
+def src_prospects(r):
+    out = []
+    if r.get("email_source_url"):
+        out.append((r["email_source_url"], "page the email came from"))
+    if r.get("company_domain"):
+        out.append(("https://" + r["company_domain"].strip().strip("/") + "/", "company site"))
+    return out
+
+
 PROFILES = {
     "angels": dict(glob="angel_investors_*.csv", name="name", email="email", tier="email_tier",
                    esrc="email_source_url", linkedin="linkedin", sources=src_angels),
@@ -236,16 +271,24 @@ PROFILES = {
     "founders": dict(glob="funded-founders-orion_*.csv", name="founder_name", email="founder_email",
                      tier="founder_email_tier", esrc="founder_email_source_url", linkedin="founder_linkedin",
                      sources=src_founders, partner=("partner_name", "announcement_url")),
+    "prospects": dict(glob="verify/prospects_input.csv", name="name", email="email", tier="email_tier",
+                      esrc="email_source_url", linkedin="linkedin", sources=src_prospects),
+    "usa_fc": dict(glob="usa_first_check_angels_*.csv", name="name", email="email", tier="email_tier",
+                   esrc="email_source_url", linkedin="linkedin_url", sources=src_usa_fc),
+    "bay_fc": dict(glob="bay-area-first-check-angels_*.csv", name="name", email="email", tier="email_tier",
+                   esrc="email_source_url", linkedin="linkedin", sources=src_bay_fc),
 }
 P = PROFILES["angels"]
 
 
 def check_row(row, F, mx_cache):
     name = row[P["name"]]
-    srcs = [(u, k) for u, k in P["sources"](row) if u and u.startswith("http")]
+    srcs = [(u, k) for u, k in P["sources"](row) if u and u.startswith("http") and "linkedin.com" not in urlparse(u).netloc]
     detail, status, used = [], None, ""
     if not srcs:
-        return dict(verify_status="unverifiable", verify_detail="no source page on row", verify_source_url="")
+        lone = any("linkedin.com" in (row.get(c) or "") for c in ("source_url", "linkedin_source", "linkedin"))
+        return dict(verify_status="unverifiable", verify_source_url="",
+                    verify_detail="only source is a LinkedIn profile, which can't be fetched" if lone else "no source page on row")
     reached, raws = [], []
     for u, kind in srcs:
         code, raw = F.get(u)
@@ -256,9 +299,9 @@ def check_row(row, F, mx_cache):
         how = name_on_page(name, page_text(raw))
         if how:
             used = u
-            if kind == "openvc":
+            if kind in ("openvc", "directory"):
                 status = "listed_only"
-                detail.append(f"name on OpenVC profile ({how}); no identity-confirmed own or network page")
+                detail.append(f"name on {'OpenVC' if kind == 'openvc' else urlparse(u).netloc} directory profile ({how}); no identity-confirmed own or network page")
             else:
                 status = "verified"
                 detail.append(f"name on {kind} ({how})")
@@ -303,7 +346,8 @@ def check_row(row, F, mx_cache):
         if dom not in mx_cache:
             mx_cache[dom] = has_mx(dom)
         detail.append(f"email {'on' if on_page else 'NOT on'} source page; MX {'ok' if mx_cache[dom] else 'missing' if mx_cache[dom] is False else 'unknown'}")
-        if not on_page and row.get(P["tier"]) == "verified" and status == "verified":
+        tier = (row.get(P["tier"]) or "").lower()
+        if not on_page and "verified" in tier and "unverified" not in tier and status == "verified":
             status = "unverifiable"
     return dict(verify_status=status, verify_detail="; ".join(detail), verify_source_url=used)
 
