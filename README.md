@@ -1,6 +1,6 @@
 # lead-round-investors
 
-Investors who lead rounds. Day 1 = 2026-12-02 (837 rows, parts 01-09). Day 2 = 2026-12-03 (250 rows, parts 01-03, files `lead_round_investors_2026-12-03_partNN.csv`; no name repeats day 1). Private repo.
+Investors who lead rounds. Day 1 = 2026-12-02 (837 rows, parts 01-09). Day 2 = 2026-12-03 (250 rows, parts 01-03, files `lead_round_investors_2026-12-03_partNN.csv`; no name repeats day 1). Public repo.
 
 Files: `lead_round_investors_2026-12-02_partNN.csv` (100 rows each, 837 rows total, 9 parts).
 
