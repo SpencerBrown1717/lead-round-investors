@@ -35,3 +35,14 @@ Email `verified` only when the address is a mailto/link inside that person's own
 Excluded by title: operating partners, advisors, EIRs, analysts, HR, events, platform, finance and ops roles. Non-investment firm pages removed (e.g. Ledgebrook, Lantmännen). Rows tagged with another firm via "@" (Bonfire, Ventech/AFI) were dropped.
 Repair 2026-12-03 (QA): removed 4 non-person rows (Biospring, Healthier Capital, Ledgebrook, Left Lane page-junk names), non-investor staff (BeyondSeed HR, General Atlantic events, Lantmännen HR), cleaned join-date junk in roles, re-verified every email against the page's own link in the person's card, and harvested LinkedIn/X links from 266 team pages with a browser.
 Names and titles are parsed from page text and not hand-reviewed per row.
+
+
+## Signal tier (2026-12-04 onward)
+`lead_round_investors_2026-12-04_signal_partNN.csv` (800 rows) and `lead_round_investors_2026-12-05_signal_partNN.csv` (800 rows). Status `signal_directory`: a partner-level person at a fund, taken from the public profile on signal.nfx.com (URL in `signal_profile_url`). This is a fund-level listing. It is not evidence the person personally led a round, and outreach copy must not say they did. Every row carries that note.
+Columns as printed on the profile: role, firm, location (blank when not shown), check_range (min - max as shown). Dec 4 files also have sweet_spot and fund_size.
+Email: none. Signal prints no emails and none were guessed.
+LinkedIn/X: taken from the link on the person's own Signal profile, and only when the profile slug contains their first or last name (label `signal_profile_link_name_match`). Blank means no link or no name match.
+Profile data came from the public search index and the shared parsed Signal dump (angel-investors/nfx_shared). Signal's robots.txt crawl-delay of 8 seconds was not exceeded by this list. Deduped by name and LinkedIn slug against the sibling investor repos.
+
+## Email audit (2026-12-04)
+10 team-page emails that were not printed on their cited pages were removed. All remaining emails were re-checked against their cited page text. Two own-page emails with a nickname or initial local part are tiered `verified_own_page_as_printed` (printed exactly so on the person's page). `verified_own_bio_page` means the address is on the person's own bio page and matches the fund domain.
