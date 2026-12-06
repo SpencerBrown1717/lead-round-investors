@@ -46,3 +46,6 @@ Profile data came from the public search index and the shared parsed Signal dump
 
 ## Email audit (2026-12-04)
 10 team-page emails that were not printed on their cited pages were removed. All remaining emails were re-checked against their cited page text. Two own-page emails with a nickname or initial local part are tiered `verified_own_page_as_printed` (printed exactly so on the person's page). `verified_own_bio_page` means the address is on the person's own bio page and matches the fund domain.
+
+
+Signal tier update (2026-12-06): 800 more rows in `lead_round_investors_2026-12-06_signal_partNN.csv`, same rules as above. Total signal rows: 2,400.
