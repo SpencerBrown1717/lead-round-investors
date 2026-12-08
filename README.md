@@ -51,3 +51,5 @@ Profile data came from the public search index and the shared parsed Signal dump
 Signal tier update (2026-12-06): 800 more rows in `lead_round_investors_2026-12-06_signal_partNN.csv`, same rules as above. Total signal rows: 2,400.
 
 Signal tier update (2026-12-07): 800 more rows in `lead_round_investors_2026-12-07_signal_partNN.csv`. Total signal rows: 3,200. Signal rows with an email use tier `verified_own_page_as_printed`: the address is printed on the person's own site as linked from their Signal profile, domain matches, and the local part contains their name.
+
+Signal tier update (2026-12-08): 800 more rows in `lead_round_investors_2026-12-08_signal_partNN.csv`, same rules as above. Total signal rows: 4,000. Email track: 9 more emails verified on the person's own site (tier `verified_own_page_as_printed`), 7 on Dec 8 rows and 2 backfilled on Dec 5/Dec 6 files. Signal rows with email: 31.
